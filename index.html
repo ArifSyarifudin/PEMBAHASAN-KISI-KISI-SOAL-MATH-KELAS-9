@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembahasan Kisi-kisi Soal SAS Matematika Kelas IX</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 20px; 
+            line-height: 1.6; 
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 { 
+            text-align: center; 
+            color: #2c3e50; 
+            margin-top: 0;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        button:disabled {
+            background-color: #bdc3c7;
+            cursor: not-allowed;
+        }
+        .question-container {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        .soal-text { 
+            font-weight: bold; 
+            color: #2c3e50; 
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+        .jawaban { 
+            margin-top: 15px; 
+        }
+        .jawaban p { 
+            margin: 8px 0; 
+        }
+        .rumus { 
+            font-style: italic; 
+            color: #8e44ad; 
+            background-color: #f0f4f8;
+            padding: 5px;
+            border-radius: 3px;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        .counter {
+            text-align: center;
+            font-size: 18px;
+            color: #7f8c8d;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pembahasan Kisi-kisi Soal SAS Matematika Kelas IX</h1>
+        <div class="navigation">
+            <button id="prevBtn" onclick="showPrev()">Soal Sebelumnya</button>
+            <button id="nextBtn" onclick="showNext()">Soal Selanjutnya</button>
+        </div>
+        <div class="counter">
+            Soal <span id="currentQuestion">1</span> dari <span id="totalQuestions">40</span>
+        </div>
+        <div id="questionContainer" class="question-container">
+            <!-- Isi soal dan jawaban akan dimuat di sini -->
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                soal: "Tuliskan bentuk umum SPLDV!",
+                jawaban: `
+                    <p>Bentuk umum SPLDV (Sistem Persamaan Linear Dua Variabel) adalah:</p>
+                    <p class="rumus">ax + by = c</p>
+                    <p class="rumus">px + qy = r</p>
+                    <p>Dimana a, b, c, p, q, dan r adalah bilangan real, serta x dan y adalah variabel.</p>`
+            },
+            {
+                soal: "Diketahui SPLDV: x + y = 5 dan x - y = 1. Tentukan Metode yang paling mudah untuk menyelesaikan sistem persamaan linear dua peubah tersebut!",
+                jawaban: `<p>Metode yang paling mudah adalah <strong>Metode Eliminasi</strong>, karena koefisien y pada kedua persamaan adalah +1 dan -1, sehingga mudah dieliminasi langsung.</p>`
+            },
+            {
+                soal: "Diketahui sistem persamaan linear dua variabel : 2x + 3y = 12 dan x - y =1. Tentukan nilai x!",
+                jawaban: `
+                    <p>Dari persamaan kedua: x = y + 1</p>
+                    <p>Masukkan ke persamaan pertama: 2(y + 1) + 3y = 12</p>
+                    <p>2y + 2 + 3y = 12</p>
+                    <p>5y = 10</p>
+                    <p>y = 2</p>
+                    <p>Maka, x = y + 1 = 2 + 1 = <strong>3</strong>.</p>`
+            },
+            {
+                soal: "Diketahui sistem persamaan linear dua variabel : 2x + 3y = 12 dan x - y =1. Tentukan nilai y!",
+                jawaban: `
+                    <p>Dari persamaan kedua: x = y + 1</p>
+                    <p>Masukkan ke persamaan pertama: 2(y + 1) + 3y = 12</p>
+                    <p>2y + 2 + 3y = 12</p>
+                    <p>5y = 10</p>
+                    <p>y = <strong>2</strong>.</p>`
+            },
+            {
+                soal: "Tentukan himpunan penyelesaian dari sistem x + y = 7 dan x - y = 3!",
+                jawaban: `
+                    <p>Eliminasi:</p>
+                    <p>(x + y) + (x - y) = 7 + 3</p>
+                    <p>2x = 10</p>
+                    <p>x = 5</p>
+                    <p>Substitusi x = 5 ke persamaan pertama:</p>
+                    <p>5 + y = 7</p>
+                    <p>y = 2</p>
+                    <p>Himpunan penyelesaiannya adalah <strong>{(5, 2)}</strong>.</p>`
+            },
+            {
+                soal: "Jika 3x + 2y = 4 dan x + 2y = 8, tentukan maka nilai x + y!",
+                jawaban: `
+                    <p>Eliminasi:</p>
+                    <p>(3x + 2y) - (x + 2y) = 4 - 8</p>
+                    <p>2x = -4</p>
+                    <p>x = -2</p>
+                    <p>Substitusi x = -2 ke persamaan kedua:</p>
+                    <p>-2 + 2y = 8</p>
+                    <p>2y = 10</p>
+                    <p>y = 5</p>
+                    <p>Maka, x + y = -2 + 5 = <strong>3</strong>.</p>`
+            },
+            {
+                soal: "Diketahui sistem persamaan linear dua variabel : 3x + 2y = 16 dan x + y = 6. Hitunglah nilai dari x + 2y!",
+                jawaban: `
+                    <p>Dari persamaan kedua: y = 6 - x</p>
+                    <p>Masukkan ke persamaan pertama: 3x + 2(6 - x) = 16</p>
+                    <p>3x + 12 - 2x = 16</p>
+                    <p>x = 4</p>
+                    <p>Maka, y = 6 - 4 = 2</p>
+                    <p>Nilai x + 2y = 4 + 2(2) = 4 + 4 = <strong>8</strong>.</p>`
+            },
+            {
+                soal: "Harga 2 buku dan 3 pensil adalah Rp 10.000. Harga 1 buku dan 1 pensil adalah Rp 4.000. Jika harga buku adalah x dan harga pensil adalah y. Tuliskan bentuk sistem persamaan linear dua peubahnya!",
+                jawaban: `
+                    <p>2x + 3y = 10000</p>
+                    <p>x + y = 4000</p>`
+            },
+            {
+                soal: "Harga 2 buah buku dan 3 buah pensil adalah Rp17.000,-. Harga 1 buah buku dan 2 buah pensil adalah Rp9.500,-. Jika Dina membeli 3 buku dan 4 pensil. Berapa nilai uang yang harus dibayarkan Dina!",
+                jawaban: `
+                    <p>Misal: harga buku = x, harga pensil = y</p>
+                    <p>SPLDV:</p>
+                    <p>2x + 3y = 17000 ... (1)</p>
+                    <p>x + 2y = 9500 ... (2)</p>
+                    <p>Dari (2): x = 9500 - 2y</p>
+                    <p>Masukkan ke (1): 2(9500 - 2y) + 3y = 17000</p>
+                    <p>19000 - 4y + 3y = 17000</p>
+                    <p>-y = -2000</p>
+                    <p>y = 2000</p>
+                    <p>x = 9500 - 2(2000) = 5500</p>
+                    <p>Biaya 3 buku dan 4 pensil:</p>
+                    <p>3x + 4y = 3(5500) + 4(2000) = 16500 + 8000 = <strong>Rp 24.500,-</strong></p>`
+            },
+            {
+                soal: "Jumlah dua bilangan adalah 20. Jika bilangan pertama dikali 3 dan bilangan kedua dikali 2, maka jumlahnya adalah 54. Tentukan bilangan terbesarnya!",
+                jawaban: `
+                    <p>Misal bilangan pertama = a, bilangan kedua = b</p>
+                    <p>a + b = 20 ... (1)</p>
+                    <p>3a + 2b = 54 ... (2)</p>
+                    <p>Dari (1): b = 20 - a</p>
+                    <p>Masukkan ke (2): 3a + 2(20 - a) = 54</p>
+                    <p>3a + 40 - 2a = 54</p>
+                    <p>a = 14</p>
+                    <p>b = 20 - 14 = 6</p>
+                    <p>Bilangan terbesarnya adalah <strong>14</strong>.</p>`
+            },
+            {
+                soal: "Tentukan suku ke-5 dari barisan bilangan genap : 2, 4, 6, 8, .... !",
+                jawaban: `
+                    <p>Barisan bilangan genap: Un = 2n</p>
+                    <p>U5 = 2 * 5 = <strong>10</strong>.</p>`
+            },
+            {
+                soal: "Diketahui barisan : 3, 7, 11, 15, ... Tentukan pola atau aturan barisan bilangannya!",
+                jawaban: `
+                    <p>Barisan aritmetika dengan suku pertama a = 3 dan beda b = 4.</p>
+                    <p>Un = a + (n - 1)b = 3 + (n - 1)4 = 3 + 4n - 4 = <strong>4n - 1</strong>.</p>`
+            },
+            {
+                soal: "Suku pertama suatu barisan aritmetika adalah 5 dan bedanya 3. Tentukan suku ke-10 nya!",
+                jawaban: `
+                    <p>Un = a + (n - 1)b</p>
+                    <p>U10 = 5 + (10 - 1)3 = 5 + 27 = <strong>32</strong>.</p>`
+            },
+            {
+                soal: "Tentukan suku ke-7 dari barisan geometri 2, 6, 18, ....!",
+                jawaban: `
+                    <p>Barisan geometri dengan a = 2, rasio r = 3.</p>
+                    <p>Un = a * r^(n-1)</p>
+                    <p>U7 = 2 * 3^(7-1) = 2 * 3^6 = 2 * 729 = <strong>1458</strong>.</p>`
+            },
+            {
+                soal: "Diketahui barisan aritmetika : 8, 12, 16, ... Jika suku ke-n adalah 48. Tentukan nilai n!",
+                jawaban: `
+                    <p>a = 8, b = 4</p>
+                    <p>Un = 8 + (n - 1)4 = 48</p>
+                    <p>8 + 4n - 4 = 48</p>
+                    <p>4n = 44</p>
+                    <p>n = <strong>11</strong>.</p>`
+            },
+            {
+                soal: "Seorang anak menabung setiap hari dengan selisih yang sama. Jika tabungan pada hari pertama Rp 5.000 dan setiap hari berikutnya ditambah Rp 1.000. Tantukan besar tabungan pada hari ke-15!",
+                jawaban: `
+                    <p>Barisan aritmetika: a = 5000, b = 1000, n = 15</p>
+                    <p>Un = a + (n - 1)b</p>
+                    <p>U15 = 5000 + (15 - 1)1000 = 5000 + 14000 = <strong>Rp 19.000,-</strong>.</p>`
+            },
+            {
+                soal: "Sebuah perusahaan menghasilkan 1.000 unit produk pada bulan pertama. Setiap bulan berikutnya, produksi meningkat 10% dari bulan sebelumnya. Tentukan jumlah produksi pada bulan ke-3!",
+                jawaban: `
+                    <p>Barisan geometri: a = 1000, r = 1.10</p>
+                    <p>U3 = a * r^(3-1) = 1000 * (1.10)^2 = 1000 * 1.21 = <strong>1210</strong> unit.</p>`
+            },
+            {
+                soal: "Tentukan banyak rusuk pada kubus!",
+                jawaban: `<p><strong>12</strong> rusuk.</p>`
+            },
+            {
+                soal: "Hitunglah luas permukaan kubus dengan panjang rusuk 5 cm!",
+                jawaban: `
+                    <p>Luas permukaan kubus = 6 * s^2</p>
+                    <p>L = 6 * 5^2 = 6 * 25 = <strong>150 cm²</strong>.</p>`
+            },
+            {
+                soal: "Sebuah kubus memiliki volume 125 cm³. Tentukan panjang rusuk kubus tersebut!",
+                jawaban: `
+                    <p>Volume kubus = s^3</p>
+                    <p>125 = s^3</p>
+                    <p>s = ∛125 = <strong>5 cm</strong>.</p>`
+            },
+            {
+                soal: "Sebuah bak mandi berbentuk kubus dengan panjang rusuk 1 meter. Jika bak tersebut diisi air setengah penuh. Hitunglah volume air dalam bak!",
+                jawaban: `
+                    <p>Volume bak = s^3 = 1^3 = 1 m³</p>
+                    <p>Volume air = 1/2 * 1 = <strong>0.5 m³</strong>.</p>`
+            },
+            {
+                soal: "Tentukan banyaknya bangun datar dan jenisnya dari Jaring-jaring balok!",
+                jawaban: `<p>Terdiri dari <strong>6</strong> bangun datar berupa <strong>persegi panjang</strong>. (Secara spesifik, 2 persegi panjang sisi atas/bawah, 2 persegi panjang sisi depan/belakang, dan 2 persegi panjang sisi kiri/kanan).</p>`
+            },
+            {
+                soal: "Hitunglah volume balok dengan panjang diagonal sisi alas 10 cm, lebar 6 cm, dan tinggi 3 cm!",
+                jawaban: `
+                    <p>Diagonal sisi alas = 10 cm, lebar (l) = 6 cm, tinggi (t) = 3 cm</p>
+                    <p>Diagonal sisi alas = √(p² + l²) → 10 = √(p² + 36)</p>
+                    <p>100 = p² + 36</p>
+                    <p>p² = 64</p>
+                    <p>p = 8 cm</p>
+                    <p>Volume = p * l * t = 8 * 6 * 3 = <strong>144 cm³</strong>.</p>`
+            },
+            {
+                soal: "Sebuah prisma segitiga siku-siku memiliki alas dengan sisi-sisi 6 cm, 8 cm, dan 10 cm. Jika tinggi prisma adalah 12 cm, hitunglah volume prisma tersebut!",
+                jawaban: `
+                    <p>Alas adalah segitiga siku-siku dengan sisi siku-siku 6 cm dan 8 cm.</p>
+                    <p>Luas alas = 1/2 * 6 * 8 = 24 cm²</p>
+                    <p>Tinggi prisma (t) = 12 cm</p>
+                    <p>Volume = Luas alas * t = 24 * 12 = <strong>288 cm³</strong>.</p>`
+            },
+            {
+                soal: "Diketahui prisma segitiga siku-siku dengan sisi alas 3 cm, 4 cm, dan 5 cm. Jika tinggi prisma 10 cm, hitunglah volume prisma tersebut",
+                jawaban: `
+                    <p>Alas adalah segitiga siku-siku dengan sisi siku-siku 3 cm dan 4 cm.</p>
+                    <p>Luas alas = 1/2 * 3 * 4 = 6 cm²</p>
+                    <p>Tinggi prisma (t) = 10 cm</p>
+                    <p>Volume = Luas alas * t = 6 * 10 = <strong>60 cm³</strong>.</p>`
+            },
+            {
+                soal: "Hitunglah luas permukaan limas persegi dengan sisi alas 8 cm dan tinggi limas 3 cm!",
+                jawaban: `
+                    <p>Sisi alas (s) = 8 cm, tinggi limas (t) = 3 cm</p>
+                    <p>Luas alas = s² = 8² = 64 cm²</p>
+                    <p>Untuk mencari luas sisi tegak, perlu tinggi segitiga sisi tegak (ts).</p>
+                    <p>ts = √(t² + (s/2)²) = √(3² + 4²) = √(9 + 16) = √25 = 5 cm</p>
+                    <p>Luas 4 sisi tegak = 4 * (1/2 * s * ts) = 4 * (1/2 * 8 * 5) = 4 * 20 = 80 cm²</p>
+                    <p>Luas permukaan = Luas alas + Luas sisi tegak = 64 + 80 = <strong>144 cm²</strong>.</p>`
+            },
+            {
+                soal: "Tuliskan rumus volume tabung!",
+                jawaban: `
+                    <p class="rumus">V = π * r² * t</p>
+                    <p>Dimana r adalah jari-jari alas dan t adalah tinggi tabung.</p>`
+            },
+            {
+                soal: "Sebuah tabung memiliki diameter 14 cm dan tinggi 10 cm. Hitunglah luas permukaan tabung tersebut! (Gunakan π = 22/7)",
+                jawaban: `
+                    <p>d = 14 cm → r = 7 cm, t = 10 cm</p>
+                    <p>Luas permukaan = 2πr(r + t)</p>
+                    <p>L = 2 * (22/7) * 7 * (7 + 10) = 44 * 17 = <strong>748 cm²</strong>.</p>`
+            },
+            {
+                soal: "Hitunglah luas permukaan tabung tanpa tutup dengan jari-jari 7 cm dan tinggi 10 cm! (Gunakan π = 22/7)",
+                jawaban: `
+                    <p>r = 7 cm, t = 10 cm</p>
+                    <p>Luas permukaan tanpa tutup = πr² + 2πrt = πr(r + 2t)</p>
+                    <p>L = (22/7) * 7 * (7 + 2*10) = 22 * (7 + 20) = 22 * 27 = <strong>594 cm²</strong>.</p>`
+            },
+            {
+                soal: "Sebuah kaleng berbentuk tabung memiliki diameter 14 cm dan tinggi 20 cm. Hitunglah volume kaleng tersebut! (Gunakan π = 22/7)",
+                jawaban: `
+                    <p>d = 14 cm → r = 7 cm, t = 20 cm</p>
+                    <p>Volume = π * r² * t</p>
+                    <p>V = (22/7) * 7² * 20 = 22 * 7 * 20 = <strong>3080 cm³</strong>.</p>`
+            },
+            {
+                soal: "Sebuah kerucut memiliki jari-jari 7 cm dan tinggi 24 cm. Hitunglah volume kerucut tersebut! (Gunakan π = 22/7).",
+                jawaban: `
+                    <p>r = 7 cm, t = 24 cm</p>
+                    <p>Volume = (1/3) * π * r² * t</p>
+                    <p>V = (1/3) * (22/7) * 7² * 24 = (1/3) * 22 * 7 * 24 = (1/3) * 3696 = <strong>1232 cm³</strong>.</p>`
+            },
+            {
+                soal: "Hitunglah volume kerucut dengan jari-jari 6 cm dan garis pelukis 10 cm! (Gunakan π = 3.14)",
+                jawaban: `
+                    <p>r = 6 cm, s = 10 cm</p>
+                    <p>Perlu mencari tinggi (t) dulu: t = √(s² - r²) = √(100 - 36) = √64 = 8 cm</p>
+                    <p>Volume = (1/3) * π * r² * t</p>
+                    <p>V = (1/3) * 3.14 * 6² * 8 = (1/3) * 3.14 * 36 * 8 = (1/3) * 904.32 = <strong>301.44 cm³</strong>.</p>`
+            },
+            {
+                soal: "Sebuah tempat air berbentuk kerucut terbalik (puncak di bawah) dengan jari-jari alas 10 cm dan tinggi 30 cm diisi air dengan laju tetap. Jika volume air bertambah 100 cm³ per detik, Hitunglah laju kenaikan ketinggian air saat ketinggian air 15 cm! (Gunakan π = 3.14).",
+                jawaban: `
+                    <p>Ini adalah soal laju terkait volume kerucut. Karena kerucut terbalik, jari-jari air (r') berbanding lurus dengan tinggi air (h').</p>
+                    <p>r/h = r'/h' → 10/30 = r'/15 → r' = 5 cm</p>
+                    <p>Volume air saat tinggi h': V = (1/3)πr'²h' = (1/3)π(5²)h' = (25π/3)h'</p>
+                    <p>Turunan terhadap waktu: dV/dt = (25π/3) * (dh/dt)</p>
+                    <p>Diketahui dV/dt = 100 cm³/s, π = 3.14</p>
+                    <p>100 = (25 * 3.14 / 3) * (dh/dt)</p>
+                    <p>100 = (78.5 / 3) * (dh/dt)</p>
+                    <p>dh/dt = (100 * 3) / 78.5 ≈ 300 / 78.5 ≈ <strong>3.82 cm/s</strong>.</p>`
+            },
+            {
+                soal: "Hitunglah luas permukaan bola dengan jari-jari 10 cm! (Gunakan π = 3.14)",
+                jawaban: `
+                    <p>r = 10 cm</p>
+                    <p>Luas permukaan bola = 4πr²</p>
+                    <p>L = 4 * 3.14 * 10² = 4 * 3.14 * 100 = <strong>1256 cm²</strong>.</p>`
+            },
+            {
+                soal: "Sebuah tugu berbentuk tabung dengan jari-jari 1 meter dan tinggi 3 meter, di atasnya diberi setengah bola dengan jari-jari 1 meter. Hitunglah volume total tugu tersebut!",
+                jawaban: `
+                    <p>r = 1 m, t_tabung = 3 m</p>
+                    <p>Volume tabung = πr²t = π * 1² * 3 = 3π m³</p>
+                    <p>Volume setengah bola = (1/2) * (4/3)πr³ = (2/3)π * 1³ = (2/3)π m³</p>
+                    <p>Volume total = 3π + (2/3)π = (9π/3) + (2π/3) = (11π/3) m³</p>
+                    <p>Menggunakan π ≈ 3.14: V = (11 * 3.14) / 3 ≈ 34.54 / 3 ≈ <strong>11.51 m³</strong>.</p>`
+            },
+            {
+                soal: "Diberikan sistem persamaan linear dua peubah berikut: 3x + 2y =12 dan 5x – 3y =1. Tentukan nilai x dan y yang memenuhi sistem persamaan tersebut dengan menggunakan metode eliminasi dan substitusi!",
+                jawaban: `
+                    <p><strong>Langkah 1: Eliminasi untuk mencari x</strong></p>
+                    <p>Pers. (1): 3x + 2y = 12 |x3| → 9x + 6y = 36</p>
+                    <p>Pers. (2): 5x - 3y = 1  |x2| → 10x - 6y = 2</p>
+                    <p>Jumlahkan: (9x + 6y) + (10x - 6y) = 36 + 2</p>
+                    <p>19x = 38</p>
+                    <p>x = 2</p>
+                    <p><strong>Langkah 2: Substitusi x = 2 ke salah satu persamaan</strong></p>
+                    <p>Masukkan ke Pers. (1): 3(2) + 2y = 12</p>
+                    <p>6 + 2y = 12</p>
+                    <p>2y = 6</p>
+                    <p>y = 3</p>
+                    <p>Jadi, nilai x = <strong>2</strong> dan y = <strong>3</strong>.</p>`
+            },
+            {
+                soal: "Di sebuah peternakan, jumlah ayam dan kambing adalah 100 ekor. Jika jumlah kaki semua hewan tersebut adalah 240 kaki, tentukan berapa banyak ayam dan kambing masing-masing?",
+                jawaban: `
+                    <p>Misal: jumlah ayam = a, jumlah kambing = k</p>
+                    <p>Jumlah hewan: a + k = 100 ... (1)</p>
+                    <p>Jumlah kaki: 2a + 4k = 240 → a + 2k = 120 ... (2)</p>
+                    <p>Dari (2) - (1): (a + 2k) - (a + k) = 120 - 100</p>
+                    <p>k = 20</p>
+                    <p>Substitusi k = 20 ke (1): a + 20 = 100 → a = 80</p>
+                    <p>Jadi, jumlah ayam adalah <strong>80</strong> ekor dan jumlah kambing adalah <strong>20</strong> ekor.</p>`
+            },
+            {
+                soal: "Pak Budi menabung di bank. Bulan pertama ia menabung Rp200.000,00. Setiap bulan berikutnya, jumlah tabungan yang ditambahkan bertambah Rp50.000,00 dari bulan sebelumnya. Berapa jumlah uang yang ditabungkan Pak Budi pada bulan ke-10?",
+                jawaban: `
+                    <p>Ini adalah barisan aritmetika.</p>
+                    <p>Suku pertama (a) = 200.000</p>
+                    <p>Bedanya (b) = 50.000</p>
+                    <p>U_n = a + (n - 1)b</p>
+                    <p>U_10 = 200.000 + (10 - 1) * 50.000 = 200.000 + 9 * 50.000 = 200.000 + 450.000 = <strong>Rp 650.000,00</strong>.</p>`
+            },
+            {
+                soal: "Sebuah tabung memiliki jari-jari 7 cm dan tinggi 10 cm. a. Hitunglah volume tabung tersebut! b. Hitunglah luas Permukaan tabung tersebut!",
+                jawaban: `
+                    <p>r = 7 cm, t = 10 cm, π = 22/7</p>
+                    <p><strong>a. Volume tabung:</strong></p>
+                    <p>V = π * r² * t</p>
+                    <p>V = (22/7) * 7² * 10 = 22 * 7 * 10 = <strong>1540 cm³</strong>.</p>
+                    <p><strong>b. Luas Permukaan tabung:</strong></p>
+                    <p>L = 2πr(r + t)</p>
+                    <p>L = 2 * (22/7) * 7 * (7 + 10) = 44 * 17 = <strong>748 cm²</strong>.</p>`
+            },
+            {
+                soal: "Sebuah benda padat terbentuk dari gabungan sebuah kerucut dan sebuah setengah bola. Setengah bola berada di bagian bawah, dan puncak kerucut berada di atas, dengan alas kerucut menempel sempurna pada bidang datar setengah bola. Diketahui jari-jari setengah bola dan jari-jari alas kerucut adalah sama, yaitu 7 cm. Tinggi kerucut adalah 24 cm. Hitunglah volume total benda tersebut. Hitunglah luas permukaan total benda tersebut (anggap tidak ada bidang datar yang terbuka, hanya permukaan luar). (gunakan π=22/7)",
+                jawaban: `
+                    <p>r = 7 cm, t_kerucut = 24 cm</p>
+                    <p><strong>1. Volume Total:</strong></p>
+                    <p>Volume kerucut = (1/3) * π * r² * t = (1/3) * (22/7) * 7² * 24 = (1/3) * 22 * 7 * 24 = 1232 cm³</p>
+                    <p>Volume setengah bola = (1/2) * (4/3) * π * r³ = (2/3) * (22/7) * 7³ = (2/3) * 22 * 49 = (2156 / 3) cm³</p>
+                    <p>Volume total = 1232 + (2156 / 3) = (3696 / 3) + (2156 / 3) = 5852 / 3 ≈ <strong>1950.67 cm³</strong>.</p>
+                    <p><strong>2. Luas Permukaan Total:</strong></p>
+                    <p>Luas permukaan benda = Luas selimut kerucut + Luas permukaan setengah bola</p>
+                    <p>Garis pelukis kerucut (s) = √(r² + t²) = √(7² + 24²) = √(49 + 576) = √625 = 25 cm</p>
+                    <p>Luas selimut kerucut = π * r * s = (22/7) * 7 * 25 = 22 * 25 = 550 cm²</p>
+                    <p>Luas permukaan setengah bola = (1/2) * 4 * π * r² = 2 * (22/7) * 7² = 2 * 22 * 7 = 308 cm²</p>
+                    <p>Luas permukaan total = 550 + 308 = <strong>858 cm²</strong>.</p>`
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+
+        function loadQuestion(index) {
+            const questionContainer = document.getElementById('questionContainer');
+            const currentQuestionSpan = document.getElementById('currentQuestion');
+            
+            questionContainer.innerHTML = `
+                <div class="soal-text">${questions[index].soal}</div>
+                <div class="jawaban">${questions[index].jawaban}</div>
+            `;
+            
+            currentQuestionSpan.textContent = index + 1;
+            
+            document.getElementById('prevBtn').disabled = index === 0;
+            document.getElementById('nextBtn').disabled = index === questions.length - 1;
+        }
+
+        function showNext() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+
+        function showPrev() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+
+        // Inisialisasi tampilan pertama
+        document.getElementById('totalQuestions').textContent = questions.length;
+        loadQuestion(currentQuestionIndex);
+    </script>
+</body>
+</html>
